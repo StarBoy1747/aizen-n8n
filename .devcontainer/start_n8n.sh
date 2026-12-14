@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export PATH="/usr/local/share/npm-global/bin:/usr/local/bin:${PATH}"
+export PATH="/usr/local/share/nvm/versions/node/v22.24.0/bin:/usr/local/share/npm-global/bin:/usr/local/bin:${PATH}"
 
 pkill -f "n8n start" >/dev/null 2>&1 || true
 sleep 1
