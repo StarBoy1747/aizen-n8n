@@ -1,8 +1,7 @@
 {
   "name": "Aizen n8n",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/sshd:1": {}
   },
   "forwardPorts": [5678],
@@ -12,5 +11,6 @@
       "onAutoForward": "silent"
     }
   },
+  "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y -qq python3 make g++ >/dev/null && npm install -g n8n --no-fund --no-audit >/tmp/install_n8n.log 2>&1",
   "postStartCommand": "bash .devcontainer/start_n8n.sh"
 }
