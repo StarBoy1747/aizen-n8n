@@ -6,7 +6,8 @@ sleep 1
 
 mkdir -p "$HOME/.n8n"
 
-BASE_URL="https://${CODESPACE_NAME}-5678.app.github.dev"
+CS_NAME="${CODESPACE_NAME:-$(hostname)}"
+BASE_URL="https://${CS_NAME}-5678.app.github.dev"
 export N8N_HOST=0.0.0.0
 export N8N_PORT=5678
 export N8N_PROTOCOL=https
