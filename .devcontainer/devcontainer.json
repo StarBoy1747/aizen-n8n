@@ -1,7 +1,15 @@
 {
   "name": "Aizen n8n",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "forwardPorts": [5678],
-  "postCreateCommand": "bash .devcontainer/install_n8n.sh",
+  "portsAttributes": {
+    "5678": {
+      "label": "n8n",
+      "onAutoForward": "silent"
+    }
+  },
+  "remoteUser": "node",
   "postStartCommand": "bash .devcontainer/start_n8n.sh"
 }
