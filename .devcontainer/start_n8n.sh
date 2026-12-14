@@ -4,10 +4,9 @@ set -euo pipefail
 pkill -f "n8n start" >/dev/null 2>&1 || true
 sleep 1
 
-mkdir -p "$HOME/.n8n" "$HOME/.config/rclone"
+mkdir -p "$HOME/.n8n"
 
 BASE_URL="https://${CODESPACE_NAME}-5678.app.github.dev"
-export HOME=/home/node
 export N8N_HOST=0.0.0.0
 export N8N_PORT=5678
 export N8N_PROTOCOL=https
