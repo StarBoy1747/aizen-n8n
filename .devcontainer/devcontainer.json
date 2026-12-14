@@ -1,0 +1,7 @@
+{
+  "name": "Aizen n8n",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "forwardPorts": [5678],
+  "postCreateCommand": "bash .devcontainer/install_n8n.sh",
+  "postStartCommand": "bash .devcontainer/start_n8n.sh"
+}
