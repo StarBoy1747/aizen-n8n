@@ -1,8 +1,6 @@
 {
   "name": "Aizen n8n",
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
   "forwardPorts": [5678],
   "portsAttributes": {
     "5678": {
@@ -10,6 +8,6 @@
       "onAutoForward": "silent"
     }
   },
-  "remoteUser": "node",
+  "postCreateCommand": "sudo npm install -g n8n --no-fund --no-audit",
   "postStartCommand": "bash .devcontainer/start_n8n.sh"
 }
